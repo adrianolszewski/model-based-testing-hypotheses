@@ -470,7 +470,7 @@ NULL                    39     53.841
 grp   1   1.6805        38     52.160 1.6667   0.1967
 ```
 
-![obraz](https://github.com/user-attachments/assets/183ecccc-14d1-4596-bfb8-0aa174621fee)
+<img width="868" height="759" alt="obraz" src="https://github.com/user-attachments/assets/5712dc62-081c-44bd-8490-281229710012" />
 
 The implementation of the z statistic:
 ``` r
