@@ -427,8 +427,17 @@ This way I have shown the structural equivalence of the 2-sample z-statistic for
 
 ``` r
 > wald_z_test_pooled(x1 = 6, n1 = 20, x2 = 10, n2 = 20)
-  diff         z     chi2        se   p.value        LCI       HCI
-1 -0.2 -1.290994 1.666667 0.1549193 0.1967056 -0.5036363 0.1036363
+  diff         z     chi2        se   p.value
+1 -0.2 -1.290994 1.666667 0.1549193 0.1967056
+
+# True Rao score test
+> cat(with(ratesci::scoreci(x1 = 6,  n1 = 20, x2 = 10, n2 = 20,
++                       contrast = "RD", skew = FALSE, bcf = FALSE, cc = FALSE),
++      sprintf("chisq: %.6f, p-value: %.6f\nCI: %.6f ; %.6f", 
++              pval[1, "chisq"], pval[1, "pval2sided"], 
++              estimates[1, "lower"], estimates[1, "upper"])))
+chisq: 1.666667, p-value: 0.196706
+CI: -0.469627 ; 0.102717
 
 > prop.test(c(6,10), c(20,20), correct = FALSE)
 
@@ -477,14 +486,11 @@ wald_z_test_pooled <- function(x1, n1, x2, n2, conf.level=0.95) {
   
   z <- (p1 - p2) / se_diff
   p <- 2 * (1 - pnorm(abs(z)))
-  hCI <- abs(qnorm((1 - conf.level)/2)) * se_diff
-  
   return(data.frame(diff=p1-p2, 
                     z = z, 
                     chi2 = z^2,
-                    se = se_diff, p.value = p,
-                    LCI = (p1-p2) - hCI,
-                    HCI = (p1-p2) + hCI,
+                    se = se_diff, 
+					p.value = p,
                     row.names = NULL))
 }
 ```
